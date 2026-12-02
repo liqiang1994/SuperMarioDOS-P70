@@ -33,7 +33,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Extract V3
-        run: unzip -q SuperMarioDOS_P70_V3_1.zip -d extracted
+        runs-on: ubuntu-24.04
 
       - name: Prepare offline emulator
         working-directory: extracted/SuperMarioDOS_P70_Android_Project
