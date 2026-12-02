@@ -29,7 +29,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Extract V2 project
-        run: unzip -q SuperMarioDOS_P70_V2.zip -d extracted
+        run: unzip -q SuperMarioDOS_P70_V2_1.zip -d extracted
 
       - name: Build APK
         working-directory: extracted/SuperMarioDOS_P70_Android_Project
