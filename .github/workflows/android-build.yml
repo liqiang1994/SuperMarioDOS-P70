@@ -1,5 +1,5 @@
 
-name: Build Super Mario DOS V2
+name: Build Super Mario DOS V3
 
 on:
   workflow_dispatch:
@@ -20,6 +20,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
@@ -28,8 +32,12 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Extract V2 project
-        run: unzip -q SuperMarioDOS_P70_V2_1.zip -d extracted
+      - name: Extract V3
+        run: unzip -q SuperMarioDOS_P70_V3.zip -d extracted
+
+      - name: Prepare offline emulator
+        working-directory: extracted/SuperMarioDOS_P70_Android_Project
+        run: bash prepare-offline.sh
 
       - name: Build APK
         working-directory: extracted/SuperMarioDOS_P70_Android_Project
@@ -37,6 +45,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: SuperMarioDOS-P70-V2
+          name: SuperMarioDOS-P70-V3
           path: extracted/SuperMarioDOS_P70_Android_Project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
